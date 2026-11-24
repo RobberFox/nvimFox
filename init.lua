@@ -39,3 +39,10 @@ require("lazy").setup({
 })
 
 require("main.remap") -- in the end, because I need `langmapper` to load
+
+
+require("fzf-lua").setup {
+	defaults = {
+		formatter = "path.filename_first"
+	},
+}

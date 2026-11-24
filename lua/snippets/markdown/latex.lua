@@ -17,6 +17,14 @@ local MATH_NODES = {
 	inline_formula = true,
 }
 
+local function switch_to_english()
+	vim.fn.jobstart({
+		"xkb-switch",
+		"-s",
+		"us(intl-unicode)",
+	}, { detach = true })
+end
+
 local function get_node_at_cursor()
 	local cursor = vim.api.nvim_win_get_cursor(0)
 	local cursor_range = { cursor[1] - 1, cursor[2] }
@@ -352,10 +360,42 @@ mysnips[#mysnips+1] = s({ trig = "lr.", wordTrig=false, snippetType="autosnippet
 mysnips[#mysnips+1] = s({ trig = "mk", regTrig=true, trigEngineOpts = {max_len = MY_LENGTH}, snippetType = "autosnippet" }, fmta([[$<>$]],
 { i(1) }))
 mysnips[#mysnips+1] = s({ trig = "([%s%.,;:\"])ьл", regTrig=true, trigEngineOpts = {max_len = MY_LENGTH}, snippetType = "autosnippet" }, fmta([[<>$<>$]],
-{ f(function(args, snip) return snip.captures[1] end, {}), i(1) }))
+{ f(function(args, snip) return snip.captures[1] end, {}), i(1) }), {
+	callbacks = {
+		[-1] = {
+			[events.pre_expand] = function()
+				switch_to_english()
+			end
+		}
+	}
+})
 mysnips[#mysnips+1] = s({ trig = "ьл", snippetType = "autosnippet" }, fmta([[$<>$]],
-{ i(1) }), { condition = require("luasnip.extras.expand_conditions").line_begin })
-mysnips[#mysnips+1] = ms({ common = { regTrig=true, trigEngineOpts = {max_len = MY_LENGTH}, snippetType = "autosnippet" }, "^dm", "^вь" }, fmta([[
+{ i(1) }), { 
+	condition = require("luasnip.extras.expand_conditions").line_begin,
+	callbacks = {
+		[-1] = {
+			[events.pre_expand] = function()
+				switch_to_english()
+			end
+		}
+	}
+})
+
+mysnips[#mysnips+1] = s({ trig = "вь", regTrig=true, trigEngineOpts = {max_len = MY_LENGTH}, snippetType = "autosnippet" }, fmta([[
+$$
+<>
+$$
+]], { i(1) }), {
+	condition = require("luasnip.extras.expand_conditions").line_begin,
+	callbacks = {
+		[-1] = {
+			[events.pre_expand] = function()
+				switch_to_english()
+			end
+		}
+	}
+})
+mysnips[#mysnips+1] = s({ trig = "dm", regTrig=true, trigEngineOpts = {max_len = MY_LENGTH}, snippetType = "autosnippet" }, fmta([[
 $$
 <>
 $$

@@ -93,10 +93,7 @@ vim.api.nvim_set_hl(0, "@markup.strong.markdown_inline", { fg = "#ff757f" })
 vim.api.nvim_set_hl(0, "@markup.italic.markdown_inline", { fg = "#c3e88d" })
 vim.api.nvim_set_hl(0, "@markup.strikethrough.markdown_inline", { fg = "#82aaff" })
 
+
 --vim.api.nvim_buf_add_highlight(0, 0, "markdownH3", 2, 0, -1)
 
-require("fzf-lua").setup {
-	files = {
-		formatter = "path.filename_first"
-	},
-}
+

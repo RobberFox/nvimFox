@@ -14,8 +14,16 @@ return {
 
 		config = function()
 			require("custom.obsidian_config")
+			local obsidian = require("obsidian")
 
-			local obsidian = require"obsidian"
+			-- NOTE: Monkey patch
+			local picker_util = require("obsidian.picker.util")
+			picker_util.build_prompt = function()
+				return ""
+			end
+			-- NOTE: Or just modify the function's output instead of overriding the whole thing:
+
+
 			local function delete_to_trash()
 				local note = obsidian.api.current_note()
 				if not note or not note.path then

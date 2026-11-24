@@ -58,6 +58,14 @@ obsidian.setup {
 
 	picker = {
 		name = "fzf-lua",
+		--note_mappings = {
+		--	new = "",
+		--	insert_link = "",
+		--},
+		--tag_mappings = {
+		--	tag_note = "",
+		--	insert_tag = "",
+		--},
 	},
 
 	search = {

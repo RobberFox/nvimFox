@@ -22,7 +22,12 @@ return {
 	}),
 
 	s({ trig="(%[%[.*)№", regTrig=true, snippetType="autosnippet" }, {
-		f(function(args, snip) return snip.captures[1].."#" end, {})
+		f(function(args, snip)
+			vim.schedule(function()
+				require("blink.cmp").show()
+			end
+		)
+		return snip.captures[1].."#" end, {})
 	}),
 	s({ trig="#:", wordTrig=false, snippetType="autosnippet" }, {
 		t("#^")

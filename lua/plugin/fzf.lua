@@ -6,7 +6,13 @@ return {
 			require("fzf-lua").setup {
 				fzf_colors = {
 					["gutter"] = "-1"
-				}
+				},
+				--helptags = {
+				--	fzf_opts = {
+				--	["--nth"] = "1",
+				--	["--tiebreak"] = "length,begin,index",
+				--	}
+				--}
 			}
 
 			local fzf = require("fzf-lua")
