@@ -16,8 +16,8 @@ return {
 		"neovim/nvim-lspconfig", -- Main LSP Configuration
 
 		dependencies = { -- Automatically install LSPs and related tools to stdpath for Neovim
-			{ "williamboman/mason.nvim", config = true }, -- NOTE: Must be loaded before dependants
-			"williamboman/mason-lspconfig.nvim",
+			{ "mason-org/mason.nvim", config = true }, -- NOTE: Must be loaded before dependants
+			"mason-org/mason-lspconfig.nvim",
 			"WhoIsSethDaniel/mason-tool-installer.nvim",
 			{ "j-hui/fidget.nvim", opts = {} }, -- Status animations
 		},
@@ -27,13 +27,14 @@ return {
 				group = vim.api.nvim_create_augroup("kickstart-lsp-attach", { clear = true }),
 				callback = function(event)
 					local langmap = require("langmapper").map
+					local fzf = require("fzf-lua")
+
 					local map = function(keys, func)
 						langmap("n", keys, func, { buffer = event.buf })
 					end
-					local fzf = require("fzf-lua")
 
 					map("gd", fzf.lsp_definitions) -- To jump back, press <C-t>.
-					map("gr", fzf.lsp_references)
+					map("gR", fzf.lsp_references)
 					map("gI", fzf.lsp_implementations) -- When your language has ways of declaring types without an actual implementation.
 					map("<leader>D", fzf.lsp_typedefs) -- When unsure about type of a variable
 
@@ -46,11 +47,7 @@ return {
 					map("gD", vim.lsp.buf.declaration) --  Ex: in C this would take you to the header.
 
 					local function client_supports_method(client, method, bufnr)
-						if vim.fn.has 'nvim-0.11' == 1 then
-							return client:supports_method(method, bufnr)
-						else
-							return client.supports_method(method, { bufnr = bufnr })
-						end
+						return client:supports_method(method, bufnr)
 					end
 
 					local client = vim.lsp.get_client_by_id(event.data.client_id)
@@ -88,73 +85,30 @@ return {
 				end,
 			})
 
-			--  NOTE: ### Language Servers ### -- See: `:h lspconfig-setup`
+			--  NOTE: Leftover configuration order:
 
-			local servers = {
-				-- See `:help lspconfig-all` - list of LSPs
-				clangd = {
-					--setup = {
-					--	init_options = {
-					--		fallbackFlags = { "-I/usr/include/gtk-4.0" },
-					--	}
-					--}
-				},
-				ts_ls = {},
-				-- vtsls = {}, -- when tsserver doesn"t work
-				cssls = {},
-				html = {},
-				texlab = {},
-				pyright = {},
-
-				lua_ls = {
-					settings = {
-						Lua = {
-							runtime = { -- telling to LSP Lua"s version
-								version = "LuaJIT",
-							},
-							diagnostics = {
-								-- globals = { "awesome", "client" }, -- To avoid "Undefined Global" warning
-								disable = { "missing-fields", "undefined-global", "lowercase-global" } ,
-							},
-							workspace = {
-								checkThirdParty = false,
-								library = { -- Makes server aware of Neovim runtime files, awesome libraries
-									vim.env.VIMRUNTIME,
-									{ "/usr/share/awesome/lib/" },
-								},
-							},
-							completion = {
-								callSnippet = "Replace",
-							},
-						},
-					},
-				},
-			}
-
-			--  NOTE: ### LSP Manager ### -- Place to add tools that you want Mason to install
+			local servers = require("custom.lsp-servers")
 			require("mason").setup()
 
-			-- Telling LSP about Neovim"s capabilities (they are expanded with certain plugins, like cmp-nvim-lsp)
-			local capabilities = require('blink.cmp').get_lsp_capabilities()
-			local lspconfig = require("lspconfig")
-
-			local ensure_installed = vim.tbl_keys(servers or {})
-			vim.list_extend(ensure_installed, { "stylua" }) -- Formats Lua code
-			require("mason-tool-installer").setup { ensure_installed = ensure_installed }
-
 			require("mason-lspconfig").setup {
-				handlers = {
-					function(server_name)
-						local server = servers[server_name] or {}
-						-- This handles overriding only values explicitly passed
-						-- by the server configuration above. Useful when disabling
-						-- certain features of an LSP (for example, turning off formatting for tsserver)
-						server.capabilities = vim.tbl_deep_extend("force", {}, capabilities, server.capabilities or {})
-
-						lspconfig[server_name].setup(server)
-					end,
-				},
+				ensure_installed = vim.tbl_keys(servers),
+				automatic_enable = false,
 			}
+
+			require("mason-tool-installer").setup {
+				ensure_installed = { "stylua" },
+			}
+
+			local capabilities = require('blink.cmp').get_lsp_capabilities()
+			vim.lsp.config("*", {
+				capabilities = capabilities,
+			})
+
+			for server_name, config in pairs(servers) do
+				vim.lsp.config(server_name, config)
+			end
+
+			vim.lsp.enable(vim.tbl_keys(servers))
 		end,
 	},
 

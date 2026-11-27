@@ -36,18 +36,18 @@ return {
 					vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("<Tab>", true, false, true), "n", false)
 				end
 			end, {silent = true})
-			map({"i", "s"}, "<Tab>", function()
-				if ls.locally_jumpable(1) then
-					ls.jump(1)
-				else
-					vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("<Tab>", true, false, true), "n", false)
-				end
-			end, {silent = true})
-			map({"i", "s"}, "<S-Tab>", function()
-				if ls.locally_jumpable(-1) then
-					ls.jump(-1)
-				end
-			end, {silent = true})
+			--map({"i", "s"}, "<Tab>", function()
+			--	if ls.locally_jumpable(1) then
+			--		ls.jump(1)
+			--	else
+			--		vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("<Tab>", true, false, true), "n", false)
+			--	end
+			--end, {silent = true})
+			--map({"i", "s"}, "<S-Tab>", function()
+			--	if ls.locally_jumpable(-1) then
+			--		ls.jump(-1)
+			--	end
+			--end, {silent = true})
 			map({"i", "s"}, "<C-l>", function()
 				if ls.choice_active() then
 					ls.change_choice(1)
