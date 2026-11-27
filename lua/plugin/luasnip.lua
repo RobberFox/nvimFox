@@ -15,6 +15,7 @@ return {
 			ls.setup({
 				enable_autosnippets = true,
 				store_selection_keys="<Tab>",
+				delete_check_events = "ModeChanged";
 				--ext_opts = {
 				--	[require("luasnip.util.types").choiceNode] = {
 				--		active = {
