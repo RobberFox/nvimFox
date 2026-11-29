@@ -25,4 +25,27 @@ return {
 		dependencies = { "nvim-lua/plenary.nvim" },
 		opts = { signs = false }
 	},
+
+	{
+		"folke/edgy.nvim",
+		event = "VeryLazy",
+		opts = {
+			animate = {
+				enabled = false,
+			},
+			left = {
+				--{ ft = "leetcode.nvim", size = { width = 80 } },
+				{ ft = "NvimTree", size = { width = 30 } },
+				{ ft = "dapui_scopes", size = { width = 40 } },
+				{ ft = "dapui_breakpoints", size = { width = 40 } },
+				{ ft = "dapui_stacks", size = { width = 40 } },
+				{ ft = "dapui_watches", size = { width = 40 } },
+			},
+			bottom = {
+				{ ft = "dap-repl", size = { height = 12 } },
+				{ ft = "dapui_console", size = { height = 12 } },
+				{ ft = "trouble", size = { height = 10 } },
+			},
+		},
+	}
 }

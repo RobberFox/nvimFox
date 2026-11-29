@@ -9,10 +9,11 @@ return {
 		},
 		init_options = {
 			fallbackFlags = {
+				"-std=c23", -- confligts with C++
+				"-fsanitize=address,undefined",
 				"-Wall",
 				"-Wextra",
 				"-Wpedantic",
-				"-Werror",
 			},
 		},
 	},

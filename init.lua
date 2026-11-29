@@ -46,3 +46,5 @@ require("fzf-lua").setup {
 		formatter = "path.filename_first"
 	},
 }
+
+require("dap").defaults.fallback.switchbuf = "useopen"

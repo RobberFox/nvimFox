@@ -28,6 +28,8 @@ return {
 			{ "<leader>dt", function() require("dap").terminate() end, desc = "Terminate" },
 			{ "<leader>dq", function() require("dapui").toggle() end, desc = "Toggle DAP UI" },
 			{ "<leader>dq", function() require("dapui").toggle() end, desc = "Toggle DAP UI" },
+			{ "<leader>dk", function() require("dap").up() end, desc = "Stack Frame Up" },
+			{ "<leader>dj", function() require("dap").down() end, desc = "Stack Frame Down" },
 		},
 
 		opts = function()
@@ -48,6 +50,10 @@ return {
 					end,
 					cwd = "${workspaceFolder}",
 					stopAtBeginningOfMainSubprogram = false,
+					env = {
+						ASAN_OPTIONS = "abort_on_error=1:detect_leaks=0",
+						UBSAN_OPTIONS = "abort_on_error=1",
+					},
 				},
 			}
 		end,
