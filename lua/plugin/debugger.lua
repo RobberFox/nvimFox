@@ -39,22 +39,43 @@ return {
 				command = "gdb",
 				args = {"--quiet", "--interpreter=dap", "--eval-command", "set print pretty on" },
 			}
+			dap.adapters.codelldb = {
+				type = "server",
+				port = "${port}",
+				executable = {
+					command = vim.fn.stdpath("data") .. "/mason/bin/codelldb",
+					args = { "--port", "${port}" },
+				},
+			}
 
 			dap.configurations.c = {
 				{
 					name = "Launch (gdb)",
-					type = "gdb",
+					type = "codelldb",
 					request = "launch",
 					program = function()
 						return vim.fn.input("Path to executable: ", vim.fn.getcwd() .. "/", "file")
 					end,
 					cwd = "${workspaceFolder}",
+					console = "externalTerminal",
 					stopAtBeginningOfMainSubprogram = false,
 					env = {
 						ASAN_OPTIONS = "abort_on_error=1:detect_leaks=0",
 						UBSAN_OPTIONS = "abort_on_error=1",
 					},
 				},
+			}
+
+			dap.defaults.fallback.force_external_terminal = true
+
+			dap.defaults.fallback.external_terminal = {
+				command = "/home/robert/.local/kitty.app/bin/kitty",
+				args = {
+					"@",
+					"launch",
+					"--type=tab",
+					"--tab-title=nvim-dap",
+				}
 			}
 		end,
 

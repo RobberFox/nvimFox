@@ -143,6 +143,7 @@ local symbols_mapped = {
 	{"||", "\\parallel"},
 	{"diag", "\\diagdown"},
 	{"check", "\\checkmark"},
+	{"bmod", "\\bmod"},
 
 	{"+-", "\\pm"},
 	{"-+", "\\mp"},

@@ -63,12 +63,12 @@ local function resize_main_window(target_width)
 end
 
 map("n", "<leader>x", "<cmd>set foldmethod=marker<CR>")
---map({"n", "i"}, "<A-S-y>", function()
---	resize_main_window(160);
---end)
---map({"n", "i"}, "<A-S-u>", function()
---	resize_main_window(120);
---end)
+map({"n", "i"}, "<A-C-y>", function()
+	resize_main_window(160);
+end)
+map({"n", "i"}, "<A-C-u>", function()
+	resize_main_window(120);
+end)
 
 -- NOTE: ### MEGA KEYBINDING ###
 local tprint = require("function.tableprint") -- table printing function
