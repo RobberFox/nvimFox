@@ -66,16 +66,30 @@ vim.api.nvim_create_autocmd("BufReadPre", {
 	end,
 })
 
---vim.api.nvim_create_autocmd("FileType", {
---	pattern = "markdown",
---	callback = function()
---		require("vim.treesitter.query").set( "markdown", -- Don't conceal code blocks
---		'highlights',
---		[[
---		;From MDeiml/tree-sitter-markdown
---		[
---		(fenced_code_block_delimiter)
---		] @punctuation.delimiter
---		]])
---	end,
---})
+--vim.api.nvim_create_autocmd({"BufEnter"}, {
+	--	pattern = "*.md",
+	--	callback = function()
+		--		local path = require("obsidian.note").from_buffer(0).path:vault_relative_path()
+		--		local target = "--match=title:obsidian-cli"
+		--
+		--		if path == last_path then return end
+		--		last_path = path
+		--
+		--		vim.system({"kitten", "@", "send-text", target,  'open path="'..path..'"' })
+		--		vim.system({"kitten", "@", "send-key", target,  "enter" })
+		--	end,
+		--})
+
+		--vim.api.nvim_create_autocmd("FileType", {
+			--	pattern = "markdown",
+			--	callback = function()
+				--		require("vim.treesitter.query").set( "markdown", -- Don't conceal code blocks
+				--		'highlights',
+				--		[[
+				--		;From MDeiml/tree-sitter-markdown
+				--		[
+				--		(fenced_code_block_delimiter)
+				--		] @punctuation.delimiter
+				--		]])
+				--	end,
+				--})

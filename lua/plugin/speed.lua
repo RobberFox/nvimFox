@@ -2,7 +2,7 @@ return {
 	{
 		"theprimeagen/harpoon",
 		branch = "harpoon2",
-		requires = { {"nvim-lua/plenary.nvim"} },
+		dependencies = { {"nvim-lua/plenary.nvim"} },
 
 		config = function()
 			local harpoon = require("harpoon")
@@ -90,6 +90,27 @@ return {
 								require("neo-tree.command").execute({ action = "close" })
 							end
 						end
+					},
+				},
+				filesystem = {
+					filtered_items = {
+						visible = false, -- Set to true if you want filtered items dimmed instead of hidden
+						hide_by_name = {
+							"CMakeFiles",
+							"CMakeCache.txt",
+							"cmake_install.cmake",
+							"compile_commands.json",
+							"CTestTestfile.cmake",
+							"Makefile",
+							"build", -- If you use an in-source build directory
+						},
+						hide_by_pattern = {
+							"*.cmake",
+						},
+						-- Use never_show instead if you don't want them appearing even when toggling hidden files (Shift + H)
+						never_show = {
+							-- "CMakeFiles",
+						},
 					},
 				},
 			})

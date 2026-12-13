@@ -19,6 +19,7 @@ return {
 
 		keys = {
 			{ "<leader>db", function() require("dap").toggle_breakpoint() end, desc = "Toggle Breakpoint" },
+			{ "<leader>dB", function() require("dap").clear_breakpoints() end, desc = "Clear Breakpoints" },
 			{ "<leader>dc", function() require("dap").continue() end, desc = "Start / Continue" },
 			{ "<A-i>", function() require("dap").step_into() end, mode = { "n", "i" }, desc = "Step Into" },
 			{ "<A-y>", function() require("dap").run_to_cursor() end, mode = { "n", "i" }, desc = "Run to Cursor" },
@@ -66,8 +67,10 @@ return {
 				},
 			}
 
-			dap.defaults.fallback.force_external_terminal = true
+			--dap.defaults.fallback.switchbuf = "usevisible,usetab,uselast"
+			dap.defaults.codelldb.switchbuf = "usevisible,usetab,uselast"
 
+			dap.defaults.fallback.force_external_terminal = true
 			dap.defaults.fallback.external_terminal = {
 				command = "/home/robert/.local/kitty.app/bin/kitty",
 				args = {
@@ -107,14 +110,15 @@ return {
 				end)
 			end
 
-			vim.keymap.set("n", "<leader>dr", function()
+			local map = require("langmapper").map
+			map("n", "<leader>dr", function()
 				gdb_cmd("record")
 			end, { desc = "DAP: Start GDB recording" })
 
-			vim.keymap.set("n", "<leader>dR", function()
+			map("n", "<leader>dR", function()
 				gdb_cmd("record stop")
 			end, { desc = "DAP: Stop GDB recording" })
-			vim.keymap.set("n", "<A-u>", function()
+			map("n", "<A-u>", function()
 				gdb_cmd("reverse-next")
 			end, { desc = "DAP: Reverse step over" })
 

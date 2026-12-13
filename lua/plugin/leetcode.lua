@@ -7,7 +7,11 @@ return {
 		"MunifTanjim/nui.nvim",
 	},
 	opts = {
-		-- configuration goes here
 		lang = "c",
+
+		storage = {
+			home = vim.fn.expand("~/code/leetcode"),
+			cache = vim.fn.stdpath("cache") .. "/leetcode",
+		},
 	},
 }
